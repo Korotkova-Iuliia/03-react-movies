@@ -1,13 +1,20 @@
 import styles from './SearchBar.module.css';
-// type SearchBarProps = {
-//   onSubmit: (query: string) => void;
-// };
-export function SeachBar() {
+import { toast } from 'sonner';
+
+type SearchBarProps = {
+  onSubmit: (query: string) => void;
+};
+
+export function SearchBar({ onSubmit }: SearchBarProps) {
   const handleFormSubmit = (formData: FormData) => {
     const query = formData.get('query') as string;
+
     if (query === '') {
+      toast.error('Please enter your search query.');
       return;
+      //   return <p>`Please enter your search ${query}.`</p>;
     }
+    onSubmit(query.trim());
     console.log(query);
   };
   return (
@@ -38,3 +45,4 @@ export function SeachBar() {
     </header>
   );
 }
+// Please enter your search query.
