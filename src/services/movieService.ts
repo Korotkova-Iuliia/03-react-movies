@@ -4,7 +4,7 @@ type MoviesResponse = {
 };
 
 export async function fetchMovies(query: string): Promise<Movie[]> {
-  const params = new URLSearchParams({ query });
+  const params = new URLSearchParams({ query: query });
   const token = import.meta.env.VITE_TMDB_TOKEN;
   const url = `https://api.themoviedb.org/3/search/movie?${params}`;
   const options = {
@@ -18,6 +18,5 @@ export async function fetchMovies(query: string): Promise<Movie[]> {
   }
 
   const data: MoviesResponse = await res.json();
-  console.log(data);
   return data.results;
 }

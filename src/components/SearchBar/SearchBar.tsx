@@ -9,12 +9,11 @@ export function SearchBar({ onSubmit }: SearchBarProps) {
   const handleFormSubmit = (formData: FormData) => {
     const query = formData.get('query') as string;
 
-    if (query === '') {
+    if (query.trim() === '') {
       toast.error('Please enter your search query.');
       return;
-      //   return <p>`Please enter your search ${query}.`</p>;
     }
-    onSubmit(query.trim());
+    onSubmit(query);
     console.log(query);
   };
   return (
@@ -45,4 +44,3 @@ export function SearchBar({ onSubmit }: SearchBarProps) {
     </header>
   );
 }
-// Please enter your search query.
