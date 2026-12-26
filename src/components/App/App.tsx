@@ -5,6 +5,7 @@ import { fetchMovies } from '@/services/movieService';
 import { SearchBar } from '@/components/SearchBar/SearchBar';
 import { Loader } from '@/components/Loader/Loader';
 import { ErrorMessage } from '@/components/ErrorMessage/ErrorMessage';
+import { MovieGrid } from '@/components/MovieGrid/MovieGrid';
 import { useState } from 'react';
 
 export function App() {
@@ -30,6 +31,9 @@ export function App() {
       setIsLoading(false);
     }
   };
+  // const selectMovie = () => {
+  //   setSelectedMovie();
+  // };
   return (
     <div className={styles.app}>
       <SearchBar onSubmit={searchMovies} />
@@ -38,18 +42,7 @@ export function App() {
         {isError && <ErrorMessage />}
         {/* Loader, ErrorMessage, MovieGrid */}
 
-        {movies.length > 0 && (
-          <ul>
-            {movies.map((movie) => (
-              <li key={movie.id}>
-                <a href="" target="_blank">
-                  {/* {movie.poster_path} */}
-                  {movie.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        {movies.length > 0 && <MovieGrid movies={movies} onSelect={} />}
       </main>
       {/* MovieModal */}
       <Toaster />
