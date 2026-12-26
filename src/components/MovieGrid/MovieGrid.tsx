@@ -1,9 +1,11 @@
 import styles from './MovieGrid.module.css';
 import type { Movie } from '@/types/movie';
+
 type MovieGridProps = {
   movies: Movie[];
   onSelect: (movie: Movie) => void;
 };
+
 export function MovieGrid({ movies, onSelect }: MovieGridProps) {
   return (
     <ul className={styles.grid}>

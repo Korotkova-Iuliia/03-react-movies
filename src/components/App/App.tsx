@@ -12,7 +12,7 @@ export function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
-  // const [selectedMovie, setSelectedMovie] = useState(Movie | null);
+  const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
   const searchMovies = async (query: string) => {
     setMovies([]);
@@ -31,18 +31,18 @@ export function App() {
       setIsLoading(false);
     }
   };
-  // const selectMovie = () => {
-  //   setSelectedMovie();
-  // };
+  const selectMovie = (movie: Movie) => {
+    setSelectedMovie(movie);
+  };
   return (
     <div className={styles.app}>
       <SearchBar onSubmit={searchMovies} />
       <main className={styles.container}>
         {isLoading && <Loader />}
         {isError && <ErrorMessage />}
-        {/* Loader, ErrorMessage, MovieGrid */}
-
-        {movies.length > 0 && <MovieGrid movies={movies} onSelect={} />}
+        {movies.length > 0 && (
+          <MovieGrid movies={movies} onSelect={selectMovie} />
+        )}
       </main>
       {/* MovieModal */}
       <Toaster />
